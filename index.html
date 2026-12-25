@@ -48,9 +48,9 @@
 
   /* ---- hero ---- */
   .hero{position:relative;min-height:560px;display:flex;align-items:center;background:#0b0d10;color:#fff;overflow:hidden;}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.94) 0%,rgba(7,9,12,.82) 34%,rgba(7,9,12,.22) 66%,rgba(7,9,12,.08) 100%),url('assets/hero.jpg') center 22%/cover no-repeat;}
+  .hero::before{content:"";position:absolute;top:0;right:0;height:100%;aspect-ratio:3/2;background:linear-gradient(90deg,#0b0d10 0%,rgba(11,13,16,.86) 22%,rgba(7,9,12,.5) 45%,rgba(7,9,12,.08) 62%),url('assets/hero.jpg') center/100% 100% no-repeat;}
   .hero .container{position:relative;z-index:1;padding:72px 0;}
-  .hero-copy{max-width:590px;text-align:left;}
+  .hero-copy{max-width:min(590px,46vw);text-align:left;}
   .hero h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.06;letter-spacing:-1.5px;}
   .hero h1 span{color:var(--accent);}
   .hero p{margin:20px 0 30px;max-width:560px;font-size:1.08rem;color:#e5e7eb;}
@@ -70,7 +70,7 @@
   /* ---- trainer highlight ---- */
   .trainer{background:var(--dark);color:#fff;}
   .trainer-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
-  .trainer-grid img{width:100%;height:460px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);}
+  .trainer-grid img{width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);}
   .trainer h2{color:#fff;}
   .badge{display:inline-block;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:16px;}
   .trainer ul{list-style:none;margin-top:18px;}
@@ -79,7 +79,7 @@
 
   /* ---- nutrition ---- */
   .nutrition-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
-  .nutrition-grid img{width:100%;height:500px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);}
+  .nutrition-grid img{width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);}
   .tips{margin-top:22px;}
   .tip{background:var(--light);border-left:4px solid var(--accent);border-radius:8px;padding:16px 18px;margin-bottom:14px;}
   .tip strong{display:block;margin-bottom:4px;}
@@ -105,7 +105,7 @@
   .contact-info a{color:inherit;text-decoration:none;}
   .contact-info a:hover{color:var(--accent);text-decoration:underline;}
 
-  .contact-visual{position:relative;min-height:420px;border-radius:var(--radius);overflow:hidden;background:linear-gradient(90deg,rgba(15,17,21,.92),rgba(15,17,21,.28)),url("assets/trainer.jpg") center/cover no-repeat;box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:32px;color:#fff;}
+  .contact-visual{position:relative;aspect-ratio:1076/1024;align-self:start;border-radius:var(--radius);overflow:hidden;background:linear-gradient(90deg,rgba(15,17,21,.92),rgba(15,17,21,.28)),url("assets/trainer.jpg") center/cover no-repeat;box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:32px;color:#fff;}
   .contact-visual-box{max-width:390px;}
   .contact-visual h3{font-size:1.7rem;margin-bottom:10px;}
   .contact-visual p{color:#e5e7eb;margin-bottom:18px;}
@@ -145,8 +145,6 @@
     .price-cards{margin-top:clamp(14px,2.4vh,40px);}
     .price-card{padding:clamp(20px,2.8vh,34px) 26px;}
     .section>.container{margin-top:0;margin-bottom:0;}
-    .trainer-grid img{height:clamp(300px,42vh,460px);object-position:center 8%;}
-    .nutrition-grid img{height:clamp(280px,46vh,500px);object-position:center 40%;}
   }
 
 
@@ -168,13 +166,10 @@
   }
   @media (max-width:900px){
     .schedule-grid{grid-template-columns:1fr;}
-    .contact-visual{min-height:340px;}
     .cards,.price-cards{grid-template-columns:1fr 1fr;}
     .schedule-days{grid-template-columns:repeat(4,1fr);}
     .schedule-grid{grid-template-columns:1fr;}
     .trainer-grid,.nutrition-grid,.contact-grid{grid-template-columns:1fr;}
-    .trainer-grid img{height:380px;}
-    .nutrition-grid img{height:380px;}
     .price-card.featured{transform:none;}
   }
   @media (max-width:640px){
@@ -186,15 +181,21 @@
     .schedule-days{grid-template-columns:repeat(2,1fr);}
     .class-row{grid-template-columns:64px 1fr;}
     .class-level{grid-column:2;justify-self:start;}
-    .hero{min-height:620px;}
-    .hero::before{background-position:72% center;}
     .section{scroll-margin-top:0;}
-    .hero .container{padding:60px 0;}
-    .hero-copy{max-width:100%;}
     .hero h1{font-size:clamp(2.25rem,11vw,3.2rem);}
     .btn-outline{margin-left:0;margin-top:12px;}
   }
 
+  /* ---- telefon i ekran pionowy: całe zdjęcie nad tekstem ---- */
+  @media (max-width:900px),(max-aspect-ratio:5/4){
+    .hero{display:block;min-height:0;}
+    .hero::before{position:relative;display:block;width:100%;height:auto;background:linear-gradient(180deg,rgba(11,13,16,0) 86%,#0b0d10 100%),url('assets/hero.jpg') center/100% 100% no-repeat;}
+    .hero .container{padding:26px 0 50px;}
+    .hero-copy{max-width:640px;}
+    .contact-visual{display:block;aspect-ratio:auto;padding:0;background:var(--dark);}
+    .contact-visual::before{content:"";display:block;aspect-ratio:1076/1024;background:url('assets/trainer.jpg') center/100% 100% no-repeat;}
+    .contact-visual-box{padding:24px;max-width:none;}
+  }
 </style>
 </head>
 <body>
